@@ -1,0 +1,13 @@
+# Out-of-tree Kbuild output
+/maibenben-x558/.*.cmd
+/maibenben-x558/.tmp_versions/
+/maibenben-x558/*.o
+/maibenben-x558/*.ko
+/maibenben-x558/*.mod
+/maibenben-x558/*.mod.c
+/maibenben-x558/Module.symvers
+/maibenben-x558/modules.order
+
+# Local OEM package and pre-fan backup
+/ControlCenter_5.52.49.6_MBB.zip
+/maibenben_no_fan_backup/
