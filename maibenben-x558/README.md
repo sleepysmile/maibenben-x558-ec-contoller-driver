@@ -63,6 +63,10 @@ EC zero colour, because this firmware interprets that colour as a reset to its
 default colour. The driver explicitly sets brightness to `0` at every module
 load, so the keyboard starts with its backlight off.
 
+The LED class turns the backlight off during suspend and reapplies the
+requested brightness and color on resume. A requested brightness of `0`
+is reapplied without programming the RGB registers.
+
 WMI event `0x0b0` schedules profile handling outside the WMI callback. The
 button cycles Office -> Gaming -> Turbo -> Office, preserving non-profile bits
 in EC register `0x0751`:

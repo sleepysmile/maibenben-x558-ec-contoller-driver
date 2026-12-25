@@ -155,8 +155,9 @@ static int x558_set_brightness(struct led_classdev *cdev,
 
 	mutex_lock(&x558->ec_lock);
 	/* A zero RGB triplet makes this EC restore a firmware default colour. */
-	if (!x558->colors[0].intensity && !x558->colors[1].intensity &&
-	    !x558->colors[2].intensity) {
+	if (!brightness || (!x558->colors[0].intensity &&
+			    !x558->colors[1].intensity &&
+			    !x558->colors[2].intensity)) {
 		ret = x558_turn_off_keyboard_locked(x558);
 		goto out_unlock;
 	}
@@ -548,6 +549,7 @@ static int x558_probe(struct wmi_device *wdev, const void *context)
 	x558->led.led_cdev.name = "maibenben:multicolor:kbd_backlight";
 	x558->led.led_cdev.max_brightness = EC_KBD_MAX_BRIGHTNESS;
 	x558->led.led_cdev.brightness = 0;
+	x558->led.led_cdev.flags = LED_CORE_SUSPENDRESUME;
 	x558->led.led_cdev.brightness_set_blocking = x558_set_brightness;
 	x558->led.num_colors = ARRAY_SIZE(x558->colors);
 	x558->led.subled_info = x558->colors;
